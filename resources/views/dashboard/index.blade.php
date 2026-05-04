@@ -18,7 +18,7 @@
       <div class="brand">
         <span class="brand-flag">🇮🇩</span>
         <div>
-          <div class="brand-name">DataMakaro</div>
+          <div class="brand-name">Statistik Indonesia</div>
           <div class="brand-sub">Statistik Indonesia X BPS API</div>
         </div>
       </div>
@@ -29,6 +29,10 @@
             <span class="status-dot"></span>
             <span id="status-text">Memuat...</span>
           </div>
+          <nav class="ind-nav">
+            <a href="{{ route('industry.index') }}" class="ind-nav-link">🏭 Industri</a>
+            <a href="{{ route('dashboard') }}" class="ind-nav-link active">📊 Makro</a>
+          </nav>
           <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Ganti tema">
             <span id="theme-icon">☀️</span>
           </button>
@@ -278,7 +282,7 @@
         <div class="footer-brand">
           <span>🇮🇩</span>
           <div>
-            <div class="footer-title">Data Makaro Indonesia</div>
+            <div class="footer-title">Statistik Indonesia</div>
             <div class="footer-sub">Sumber: <a href="https://bps.go.id" target="_blank">Badan Pusat Statistik</a> | <a href="https://webapi.bps.go.id" target="_blank">BPS Web API v1</a></div>
           </div>
         </div>

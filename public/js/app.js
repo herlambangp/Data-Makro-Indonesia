@@ -1,5 +1,5 @@
 /* ================================================
-   Data Makaro Indonesia — Main Application JS
+   Statistik Indonesia — Main Application JS
    ================================================ */
 'use strict';
 
@@ -585,8 +585,10 @@ function buildScatterChart() {
 function setView(v) {
   currentView = v;
   ['map','table','chart'].forEach(name => {
-    document.getElementById('view-' + name).classList.toggle('active', name === v);
-    document.getElementById('btn-'  + name).classList.toggle('active', name === v);
+    const vEl = document.getElementById('view-' + name);
+    const bEl = document.getElementById('btn-'  + name);
+    if (vEl) vEl.classList.toggle('active', name === v);
+    if (bEl) bEl.classList.toggle('active', name === v);
   });
   if (v === 'map') {
     setTimeout(() => {
@@ -618,7 +620,7 @@ function setIndicator(ind) {
 
 // ── THEME TOGGLE ───────────────────────────────────
 function initTheme() {
-  const saved = localStorage.getItem('datamakaro-theme') || 'dark';
+  const saved = localStorage.getItem('statistik-indonesia-theme') || 'dark';
   isDarkMode = (saved !== 'light');
   if (!isDarkMode) {
     document.documentElement.setAttribute('data-theme', 'light');
@@ -637,7 +639,7 @@ function toggleTheme() {
   }
   const icon = document.getElementById('theme-icon');
   if (icon) icon.textContent = isDarkMode ? '☀️' : '🌙';
-  localStorage.setItem('datamakaro-theme', theme);
+  localStorage.setItem('statistik-indonesia-theme', theme);
   if (leafletMap && tileLayer) {
     leafletMap.removeLayer(tileLayer);
     tileLayer = L.tileLayer(TILE_URLS[theme], { attribution: '©OpenStreetMap, ©CartoDB', subdomains: 'abcd', maxZoom: 19, opacity: isDarkMode ? 0.6 : 0.75 }).addTo(leafletMap);
@@ -675,10 +677,13 @@ async function refreshAllData() {
 // ── INIT ──────────────────────────────────────────
 async function init() {
   initTheme();
+  if (!document.getElementById('province-select')) return; // Exit if not on the main Dashboard
+  
   setStatus('Memuat...');
   updateKpiCards('0000');
+  setView('map'); // Render UI immediately before waiting for API
+
   await Promise.allSettled([ loadProvinces(), loadNews('0000') ]);
-  setView('map');
   setLastUpdated();
   setStatus('Live');
   setInterval(refreshAllData, AUTO_REFRESH);

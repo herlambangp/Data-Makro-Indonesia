@@ -49,4 +49,10 @@ return [
         'redirect'        => env('BPS_SSO_REDIRECT_URL', 'http://localhost/data-makaro-indonesia/public/auth/bps/callback'),
     ],
 
+    // BPS Industry API
+    'bps_industry' => [
+        'url' => env('BPS_INDUSTRY_ENDPOINT'),
+        'key' => env('BPS_API_KEY'),
+    ],
+
 ];

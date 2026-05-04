@@ -31,6 +31,9 @@ class BpsProxyController extends Controller
             'statictable'         => $id
                                         ? "{$baseUrl}/view/id/{$id}/domain/{$domain}/lang/{$lang}/key/{$apiKey}/"
                                         : "{$baseUrl}/list/model/statictable/domain/{$domain}/lang/{$lang}/key/{$apiKey}/page/{$page}/",
+            'datacontent'         => $id
+                                        ? "{$baseUrl}/list/model/datacontent/id/{$id}/domain/{$domain}/lang/{$lang}/key/{$apiKey}/"
+                                        : null,
             'subject'             => "{$baseUrl}/list/model/subject/domain/{$domain}/lang/{$lang}/key/{$apiKey}/page/{$page}/",
             'domain'              => "{$baseUrl}/domain/type/" . ($type ?: 'prov') . "/key/{$apiKey}/",
             'publication'         => "{$baseUrl}/list/model/publication/domain/{$domain}/lang/{$lang}/key/{$apiKey}/page/{$page}/",
@@ -48,7 +51,7 @@ class BpsProxyController extends Controller
         try {
             $response = Http::timeout(config('bps.timeout'))
                 ->withoutVerifying()
-                ->withUserAgent('DataMakaro/1.0')
+                ->withUserAgent('StatistikIndonesia/1.0')
                 ->get($url);
 
             return response($response->body(), $response->status())

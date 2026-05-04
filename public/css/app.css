@@ -1,5 +1,5 @@
 /* ================================================
-   Data Makaro Indonesia — Premium Dark Mode CSS
+   Statistik Indonesia — Premium Dark Mode CSS
    ================================================ */
 
 :root {
@@ -602,3 +602,65 @@ html[data-theme="light"] .footer { background: rgba(237,242,255,.88); border-top
 html[data-theme="light"] .toast { background: #fff; color: var(--txt1); border-color: rgba(0,0,0,.14); box-shadow: 0 4px 20px rgba(0,0,0,.12); }
 html[data-theme="light"] .toast.success { border-color: rgba(6,214,160,.5); }
 html[data-theme="light"] .toast.error   { border-color: rgba(230,57,70,.5); }
+
+/* ── INDUSTRY / NAV SHARED STYLES ──── */
+.ind-nav {
+  display: flex;
+  gap: 6px;
+}
+.ind-nav-link {
+  padding: 6px 14px;
+  border-radius: var(--r-full);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--txt2);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.ind-nav-link:hover {
+  background: var(--hover);
+  color: var(--txt1);
+}
+.ind-nav-link.active {
+  background: linear-gradient(135deg, rgba(230,57,70,0.15), rgba(230,57,70,0.04));
+  border-color: rgba(230,57,70,0.4);
+  color: var(--red-lt);
+}
+
+/* Year/var bar inside industry charts */
+.ind-year-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.ind-year-bar label {
+  font-size: 13px;
+  color: var(--txt3);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ind-year-bar .select-wrap { min-width: 180px; }
+
+/* Skeleton shimmer for KPI cards while loading */
+.skeleton-kpi { position: relative; overflow: hidden; }
+.skeleton-kpi .kpi-val { color: var(--txt3); }
+.skeleton-kpi::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.04) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  pointer-events: none;
+}
+.skeleton-kpi.loaded::after { display: none; }
+.skeleton-kpi.loaded .kpi-val { color: var(--txt1); }
+
+/* Light-mode overrides for industry nav */
+html[data-theme="light"] .ind-nav-link { color: var(--txt2); }
+html[data-theme="light"] .ind-nav-link:hover { color: var(--txt1); }
+html[data-theme="light"] .ind-nav-link.active { color: var(--red); border-color: rgba(230,57,70,0.3); }

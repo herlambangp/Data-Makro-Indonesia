@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@yield('title', 'Dashboard Data Strategis Indonesia') — Data Makaro</title>
+  <title>@yield('title', 'Dashboard Data Strategis Indonesia') — Statistik Indonesia</title>
   <meta name="description" content="@yield('description', 'Dashboard interaktif data statistik Indonesia per provinsi: penduduk, pertumbuhan ekonomi, PDB/PDRB, dan inflasi dari BPS.')" />
   <meta name="csrf-token" content="{{ csrf_token() }}">
 

@@ -14,7 +14,7 @@ class AuthController extends Controller
     public function showLogin()
     {
         if (Auth::check()) {
-            return redirect()->route('dashboard');
+            return redirect()->route('industry.index');
         }
         return view('auth.login');
     }
@@ -47,7 +47,7 @@ class AuthController extends Controller
             );
 
             Auth::login($user, true);
-            return redirect()->route('dashboard');
+            return redirect()->route('industry.index');
 
         } catch (\Exception $e) {
             return redirect()->route('login')
@@ -72,7 +72,7 @@ class AuthController extends Controller
             'client_id'     => $clientId,
             'redirect_uri'  => config('services.bps_sso.redirect'),
             'response_type' => 'code',
-            'scope'         => 'openid profile email',
+            'scope'         => 'openid profile-pegawai',
         ]);
 
         $authUrl = 'https://sso.bps.go.id/auth/realms/pegawai-bps/protocol/openid-connect/auth?' . $params;
@@ -131,7 +131,7 @@ class AuthController extends Controller
             );
 
             Auth::login($user, true);
-            return redirect()->route('dashboard');
+            return redirect()->route('industry.index');
 
         } catch (\Exception $e) {
             return redirect()->route('login')

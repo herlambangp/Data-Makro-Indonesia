@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Login')
-@section('description', 'Masuk ke Dashboard Data Makaro Indonesia')
+@section('description', 'Masuk ke Dashboard Statistik Indonesia')
 
 @section('content')
 
@@ -17,7 +17,7 @@
     {{-- Header --}}
     <div class="login-header">
       <div class="login-logo">🇮🇩</div>
-      <h1 class="login-title">Data<span class="login-title-accent">Makaro</span></h1>
+      <h1 class="login-title">Statistik<span class="login-title-accent">Indonesia</span></h1>
       <p class="login-subtitle">Dashboard Statistik Indonesia</p>
     </div>
 
@@ -71,7 +71,7 @@
         </div>
         <div class="sso-text">
           <span class="sso-label">SSO Internal BPS</span>
-          <span class="sso-desc">Khusus Pegawai BPS (simpeg.bps.go.id)</span>
+          <span class="sso-desc">Khusus Pegawai BPS</span>
         </div>
         <span class="sso-arrow">→</span>
       </a>
@@ -81,7 +81,7 @@
     {{-- Footer --}}
     <div class="login-footer">
       <p>Sumber data: <a href="https://bps.go.id" target="_blank">Badan Pusat Statistik</a></p>
-      <p class="login-version">Data Makaro Indonesia v1.0</p>
+      <p class="login-version">Statistik Indonesia v1.0</p>
     </div>
 
   </div>
